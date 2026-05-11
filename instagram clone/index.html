@@ -1,9 +1,170 @@
-<html>
-    <head>
-        <link rel="stylesheet" href="index.css">
-    </head>
-    <body>
-        <img src="images/logo.png">
-        <script src="index.js"></script>
-    </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-inner">
+        <div class="nav-logo">
+            <span class="logo-text">Instagram</span>
+        </div>
+        <div class="nav-search">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search">
+            </div>
+        </div>
+        <div class="nav-icons">
+            <a href="#" class="nav-icon active" title="Home"><i class="fas fa-home"></i></a>
+            <a href="#" class="nav-icon" title="Messages"><i class="far fa-paper-plane"></i></a>
+            <a href="#" class="nav-icon" title="Explore"><i class="far fa-compass"></i></a>
+            <a href="#" class="nav-icon" title="Reels"><i class="fas fa-film"></i></a>
+            <a href="#" class="nav-icon" title="Notifications"><i class="far fa-heart"></i></a>
+            <a href="#" class="nav-icon avatar-link" title="Profile">
+                <img src="images/user-avatar.png" class="nav-avatar" alt="Profile">
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="page-layout">
+
+    <main class="feed-column">
+
+        <div class="stories-bar">
+            <div class="stories-scroll">
+                <div class="story your-story">
+                    <div class="story-avatar-wrap">
+                        <img src="images/user-avatar.png" alt="Your Story">
+                        <div class="story-add-btn"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <span>Your story</span>
+                </div>
+                <div class="story">
+                    <div class="story-avatar-wrap ring">
+                        <img src="images/avatar-vangogh.jpg" alt="vincey1853">
+                    </div>
+                    <span>vincey1853</span>
+                </div>
+                <div class="story">
+                    <div class="story-avatar-wrap ring">
+                        <img src="images/avatar-courbet.jpg" alt="gus1819">
+                    </div>
+                    <span>gus1819</span>
+                </div>
+                <div class="story">
+                    <div class="story-avatar-wrap ring">
+                        <img src="images/avatar-ducreux.jpg" alt="jd1735">
+                    </div>
+                    <span>jd1735</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="posts-feed" id="posts-feed"></div>
+
+    </main>
+
+    <aside class="sidebar">
+        <div class="sidebar-profile">
+            <img src="images/user-avatar.png" class="sidebar-avatar" alt="Profile">
+            <div class="sidebar-info">
+                <span class="sidebar-username">julianbreibach</span>
+                <span class="sidebar-name">Julian Breibach</span>
+            </div>
+            <button class="switch-btn">Switch</button>
+        </div>
+
+        <div class="sidebar-suggestions">
+            <div class="suggestions-header">
+                <span>Suggested for you</span>
+                <a href="#">See all</a>
+            </div>
+            <div class="suggestion-list" id="suggestion-list"></div>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="#">About</a> <a href="#">Help</a> <a href="#">Press</a> <a href="#">API</a>
+            <a href="#">Jobs</a> <a href="#">Privacy</a> <a href="#">Terms</a>
+            <a href="#">Locations</a> <a href="#">Language</a>
+            <p>© 2026 INSTAGRAM FROM META</p>
+        </div>
+    </aside>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box" id="modal-box">
+        <div class="modal-left">
+            <img id="modal-img" src="" alt="">
+        </div>
+        <div class="modal-right">
+            <div class="modal-header">
+                <img id="modal-avatar" src="" alt="">
+                <div class="modal-user-info">
+                    <span id="modal-username" class="modal-username"></span>
+                    <span id="modal-location" class="modal-location"></span>
+                </div>
+                <button class="modal-more"><i class="fas fa-ellipsis-h"></i></button>
+            </div>
+            <div class="modal-comments" id="modal-comments"></div>
+            <div class="modal-actions">
+                <div class="modal-action-icons">
+                    <button class="action-btn modal-like-btn"><i class="far fa-heart"></i></button>
+                    <button class="action-btn"><i class="far fa-comment"></i></button>
+                    <button class="action-btn"><i class="far fa-paper-plane"></i></button>
+                    <button class="action-btn modal-save-btn ml-auto"><i class="far fa-bookmark"></i></button>
+                </div>
+                <div class="modal-likes-count"></div>
+                <div class="modal-caption"></div>
+                <div class="modal-timestamp">2 HOURS AGO</div>
+            </div>
+            <div class="modal-comment-input">
+                <input type="text" placeholder="Add a comment..." id="modal-comment-field">
+                <button class="post-btn" id="modal-post-btn">Post</button>
+            </div>
+        </div>
+    </div>
+    <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+</div>
+
+<div class="share-modal" id="share-modal">
+    <div class="share-box">
+        <div class="share-header">
+            <span>Share</span>
+            <button class="share-close" id="share-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="share-users">
+            <div class="share-user">
+                <img src="images/avatar-vangogh.jpg" alt="">
+                <span>vincey1853</span>
+                <button class="share-send-btn">Send</button>
+            </div>
+            <div class="share-user">
+                <img src="images/avatar-courbet.jpg" alt="">
+                <span>gus1819</span>
+                <button class="share-send-btn">Send</button>
+            </div>
+            <div class="share-user">
+                <img src="images/avatar-ducreux.jpg" alt="">
+                <span>jd1735</span>
+                <button class="share-send-btn">Send</button>
+            </div>
+        </div>
+        <div class="share-link-row">
+            <input type="text" class="share-link-input" id="share-link-input" readonly>
+            <button class="copy-link-btn" id="copy-link-btn">Copy Link</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="index.js"></script>
+</body>
 </html>
