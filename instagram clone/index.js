@@ -101,18 +101,31 @@ function buildPost(post, index) {
     imageWrap.appendChild(img);
     imageWrap.appendChild(heartPop);
 
+    let clickTimer = null;
     let lastTap = 0;
-    imageWrap.addEventListener("dblclick", () => triggerLike(index, card));
+
+    imageWrap.addEventListener("click", () => {
+        if (clickTimer) {
+            clearTimeout(clickTimer);
+            clickTimer = null;
+            triggerLike(index, card);
+        } else {
+            clickTimer = setTimeout(() => {
+                clickTimer = null;
+                openModal(index);
+            }, 280);
+        }
+    });
+
     imageWrap.addEventListener("touchend", (e) => {
         const now = Date.now();
         if (now - lastTap < 350) {
             e.preventDefault();
+            if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; }
             triggerLike(index, card);
         }
         lastTap = now;
     });
-
-    img.addEventListener("click", () => openModal(index));
 
     const actions = document.createElement("div");
     actions.className = "post-actions";
